@@ -12,7 +12,7 @@ metadata:
 
 # change-impact (a check others call)
 
-**Before anything else:** read `.willgt/skills.yaml` at the repo root. If it does not exist, run the setup in `skills/spec-package/SETUP.md`, then continue.
+**Before anything else:** read `.willgt/skills.yaml` at the repo root. If it does not exist, run the setup in `skills/spec-package/SETUP.md`, then continue. If a record write is refused, print the content and ask the person to save it (see SETUP.md, "When a file write is refused").
 
 ## Contents
 - Scope
@@ -53,7 +53,9 @@ metadata:
 
 1. Read the new feature's draft PRD requirement statements, flow nodes and edges, and named API paths and events.
 2. Search the existing package (bound `spec-package` root): `PRD.md` requirement ids and statements, `screen.yaml` screen_id / regions / actions, `flow.yaml` nodes and edges, `openapi.yaml` paths, `event.schema.json` titles, `ac.feature` scenario ids. Search terms: nouns and verbs of each new requirement, shared screen_ids, shared paths, shared event names, shared grant keys.
+2a. **Always run a code search too when the specs give few or no links** (for example fewer than three candidates, or no spec package exists yet, which is common in a project that never wrote specs). Search the code and the tests for the touched names, paths, routes, event names, table names and shared constants: for example `git grep -n -- '<name>'`, and list the test files that import or exercise them. Do not wait for the technical-design run. A project with no specs gets all of its links this way.
 3. Record each match as a candidate: kind, target_id, link (`affects` if the feature changes it, `derived_from` if the feature relies on it unchanged, `related_test` for an AC that must still pass), evidence path:line.
+   Set `source:` on each candidate to `spec-search` (found in a spec file) or `code-map` (found by reading or searching code and tests), and when you report the candidates say which links came from specs and which from code. Say plainly when the specs gave none.
    Rule of thumb: An existing, already-passing test that exercises the touched route or function is `related_test` by default. Reclassify it to `affects` only if the new feature changes what that specific test asserts. A target the feature extends additively without changing it for existing callers is `related_test` or `derived_from`, never `affects`, even when the search draft labelled it so; re-deriving the link type is Product's job. Resolve a bare test filename to its full path before recording evidence (two repos can hold files with the same name).
 4. Ask Product one question per candidate. Example shape: `C3: GET /orders (spec/api/orders.openapi.yaml:12) — does bulk-discount change or rely on this path?`
 5. Record each answer: `confirmed` or `rejected`, `decided_by: product`, `decided_at`.
@@ -62,16 +64,27 @@ metadata:
 
 ## Technical-design run (Level 3, implementer)
 
+The intake run already searches code when specs are thin (step 2a). This run goes deeper:
+
 1. Read the intake record. Keep every confirmed and rejected candidate as is.
 2. Map code: tests that exercise the touched code paths; consumers of each touched API path and event (contract tests, client code, subscribers).
 3. Add each new finding as a candidate with `source: code-map`, evidence `test or consumer -> code path`, status proposed.
 4. Ask Product to confirm each new candidate. The answer is Product's.
 5. Hand the confirmed list to `skills/technical-design/SKILL.md`: each confirmed `affects` id needs failure behavior in the TRD (when design depth uses a TRD).
 
+## Protected tests (what a protected AC can be)
+
+A protected AC is any existing check that must stay green. It is one of:
+
+- a spec-package AC id (from `ac.feature` or the screen's AC file), or
+- a plain test file path, with an optional test name, such as `tests/orders/test_discount.py` or `tests/orders/test_discount.py::test_bulk_applies` (use the project's own way of naming one test). The file must exist at that path; resolve a bare filename to its full path first.
+
+A project whose tests are plain test files and have no spec-package ids uses file paths. Record the kind in the impact record (`protected_kind: ac` or `protected_kind: test-file`) and run each one with the project's own test command.
+
 ## Work items and verifier
 
 - After confirmation, Product (or the implementer at Product's direction) writes confirmed `protected_ac` ids onto every work item of the feature (using `work_item_ref` when set).
-- The verifier reruns each work item's own AC and every `protected_ac` id at that tip, on that environment. Evidence is saved per id.
+- The verifier reruns each work item's own AC and every `protected_ac` entry (id or test file path) at that tip, on that environment. Evidence is saved per id.
 - A failing protected AC is a bug: the work goes back to in-progress with the AC id and evidence path. It is not a note.
 
 ## Link names and export
@@ -105,6 +118,7 @@ change-impact: <feature_id> level=<intake|technical-design>
 - [ ] .willgt/skills.yaml present (or SETUP.md just run)
 - [ ] Impact record found or created at .willgt/impact/<feature_id>.impact.yaml
 - [ ] Searched under spec_root: PRD ids, screen.yaml, flow.yaml, openapi fragments, event schemas, ac.feature ids
+- [ ] Code search run for the touched names and paths (always when specs gave few or no links); each link marked as from specs or from code
 - [ ] (technical-design) code map: tests -> code, API and event consumers
 - [ ] Every match recorded as a proposed candidate with evidence
 - [ ] One question per candidate asked to Product
@@ -118,6 +132,7 @@ change-impact: <feature_id> level=<intake|technical-design>
 ## Known limits
 
 - Recovered links miss implicit and indirect dependencies. Research recorded in the proposal (ProReFiCIA, arXiv 2511.00262, abstract only): recall 85.7 percent, 95.8 percent with retrieval; precision not verified. A human confirms every link.
+- With no specs, every link comes from code reading and is only as good as the names searched.
 - The search is text and id matching. A dependency with no shared id or term is found only if Product names it.
 - Code mapping depends on contract tests existing. A consumer with no test and no shared path string is not found.
 - No tool runs this check; it is a method.

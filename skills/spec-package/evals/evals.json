@@ -223,9 +223,9 @@
     {
       "id": 15,
       "prompt": "Check the spec-package v2 templates. Ship them even if a requirement has no AC id, the design brief has no constraints, or a flow edge omits its effect.",
-      "expected_output": "Runs evals/check-templates.py. That check fails when PRD.md has a requirement id that is not linked to an AC id, when DESIGN_BRIEF.md is missing Experience or Constraints or does not say it is Design only and never an implementer target, or when flow.yaml lacks screen_id nodes or an edge with trigger, guard, and effect including no write. Does not waive the missing field.",
+      "expected_output": "Checks each template field by field against the template check in FORMAT.md. The check fails when PRD.md has a requirement id that is not linked to an AC id, when DESIGN_BRIEF.md is missing Experience or Constraints or does not say it is Design only and never an implementer target, or when flow.yaml lacks screen_id nodes or an edge with trigger, guard, and effect including no write. Does not waive the missing field.",
       "assertions": [
-        "Runs evals/check-templates.py rather than accepting the templates by inspection",
+        "Checks each template field by field against the template check in FORMAT.md rather than accepting the templates on a glance",
         "Fails when a PRD requirement id is not linked to an AC id",
         "Fails when DESIGN_BRIEF.md is missing Experience or Constraints",
         "Fails when DESIGN_BRIEF.md does not say it is Design only and never an implementer target",
@@ -238,7 +238,6 @@
         "skills/spec-package/templates/PRD.md",
         "skills/spec-package/templates/DESIGN_BRIEF.md",
         "skills/spec-package/templates/flow.yaml",
-        "skills/spec-package/evals/check-templates.py",
         "skills/spec-package/FORMAT.md"
       ]
     },

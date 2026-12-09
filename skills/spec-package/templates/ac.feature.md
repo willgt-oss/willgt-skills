@@ -1,3 +1,8 @@
+# `screens/<screen_id>/ac.feature` — TEMPLATE
+
+Copy the block below into `screens/<screen_id>/ac.feature` (the file itself stays a plain Gherkin file in your project; only this template ships as Markdown).
+
+```gherkin
 # screens/<screen_id>/ac.feature — TEMPLATE
 #
 # Signed by: Design / Product.  Executed by: the bound AC runner (see RUNNERS.md).
@@ -39,3 +44,4 @@ Feature: <screen or capability name>
     Given <no data, or the edge of a range>
     When <the surface is opened>
     Then <the empty state named in screen.yaml is shown>
+```

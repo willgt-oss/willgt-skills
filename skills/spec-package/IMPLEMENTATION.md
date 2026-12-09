@@ -32,7 +32,8 @@ Do this once, before any feature work.
    is chosen from the registry in `RUNNERS.md` — never assumed to be Playwright, which is what
    quietly makes a format web-only.
 3. **Start each file from its template** in `skills/spec-package/templates/`. Each one carries its
-   own acceptable / not-acceptable rules as comments, at the point where they get violated.
+   own acceptable / not-acceptable rules as comments, at the point where they get violated. The
+   `ac.feature` template is `templates/ac.feature.md`: copy its block into `ac.feature`.
 4. **Seed the catalog.** Write `catalog/products.yaml` for what the project *already sells or
    grants* — not aspirations. If nothing is sold yet, the file is an empty `products: []` and that
    is honest.
@@ -58,6 +59,7 @@ The loop. Roles named here are functions, not necessarily separate workers.
  4. Spec        ac.feature signed — including deny paths
 4a. APPROVE     Human approves the package before implementation spends money. Ask: go / change / stop.  ← gate
  5. RED         Executable AC committed, failing, by someone who is not the implementer
+                (one AI doing everything: a separate helper session/subagent writes them, or the person approves them before the build; record which)
  6. Handoff     Package path + screen_id. No AC body in the handoff note.
  7. GREEN       Implement until that same AC passes, assertions untouched
  8. Confirm     Re-run the same command at tip, independently

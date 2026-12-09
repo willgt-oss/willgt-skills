@@ -1,7 +1,7 @@
 {
   "name": "willgt-skills",
   "displayName": "Spec & Impact",
-  "version": "0.1.3",
+  "version": "0.1.5",
   "description": "Spec & Impact by WillGT: give AI agents a spec they can prove they built. Define the feature, see what it touches, design the build. Three skills: spec-package, change-impact, technical-design.",
   "author": {
     "name": "WillGT"

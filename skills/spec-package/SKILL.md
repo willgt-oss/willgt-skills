@@ -97,11 +97,11 @@ colocated with the thing it proves.**
    the design brief and the human design result first.
 7. **The files win.** Any status, board or checklist that disagrees with the package is wrong and is
    re-derived, never reconciled by hand.
-8. **Templates are checked by script, not by eye.** Before shipping a template change, run
-   `evals/check-templates.py` (this skill's folder). It fails on a PRD requirement without an AC id, a
+8. **Templates are checked field by field, not by a glance.** Before shipping a template change, check
+   it against the template check in `FORMAT.md`. A PRD requirement without an AC id, a
    DESIGN_BRIEF.md missing Experience or Constraints or the "Design only" line, and a flow node
-   without `screen_id` or an edge without trigger, guard and effect. Fix the template; never waive a
-   missing field.
+   without `screen_id` or an edge without trigger, guard and effect each make the template
+   incomplete. Fix the template; never waive a missing field.
 
 ---
 
@@ -126,7 +126,7 @@ AC proves behavior, not that a screen uses the catalog and tokens. A product can
 
 | You want to | Read |
 |---|---|
-| First-run questions and `.willgt/skills.yaml` | `SETUP.md` |
+| First-run questions, `.willgt/skills.yaml`, base-branch detection, refused writes | `SETUP.md` |
 | The file-by-file contract, schemas, ownership | `FORMAT.md` |
 | Which cells a feature needs — types, `n/a` vs missing | `TYPES.md` |
 | Which AC runner a project uses, adding one | `RUNNERS.md` |

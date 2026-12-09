@@ -12,9 +12,10 @@ runs:
 candidates:
   - candidate_id: C<n>
     run_id: R<n>
-    source: spec-search | code-map
+    source: spec-search | code-map   # where the link came from: a spec file, or code/tests
     kind: requirement | screen | flow | api_path | event | acceptance
     target_id: <REQ id | screen_id | flow edge from->to | METHOD /path | event name | AC id>
+    protected_kind: ac | test-file   # only for link related_test: a spec-package AC id, or a plain test file path (optionally ::test_name)
     link: affects | derived_from | related_test   # affects = touches; derived_from = depends_on; related_test = protected_ac
     evidence: <file path:line> | <test name -> code path>
     question: <question asked to Product; ends with "?">
@@ -25,4 +26,4 @@ candidates:
 confirmed:
   touches: []        # link affects
   depends_on: []     # link derived_from
-  protected_ac: []   # link related_test; copied to each ticket's protected_ac frontmatter
+  protected_ac: []   # link related_test; an AC id or a test file path (optionally ::test_name); copied to each ticket's protected_ac frontmatter

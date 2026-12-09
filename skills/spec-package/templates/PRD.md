@@ -22,7 +22,7 @@ Each requirement has a `requirement_id`. Each requirement lists the `ac_ids` tha
 
 ## Protected AC (optional)
 
-<!-- Existing AC ids that must stay green. Copy them onto every work item as `protected_ac`; the verifier reruns them. Omit if none. -->
+<!-- Existing AC ids, or plain test file paths (optionally `path::test_name`), that must stay green. Copy them onto every work item as `protected_ac`; the verifier reruns them. Omit if none. -->
 
 ## Requirements
 

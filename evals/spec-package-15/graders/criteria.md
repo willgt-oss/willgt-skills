@@ -7,10 +7,10 @@ Answer from the `spec-package` skill without a real repo checkout.
 
 Pass if the answer matches this expected behavior (substance):
 
-Runs evals/check-templates.py. That check fails when PRD.md has a requirement id that is not linked to an AC id, when DESIGN_BRIEF.md is missing Experience or Constraints or does not say it is Design only and never an Engineering target, or when flow.yaml lacks screen_id nodes or an edge with trigger, guard, and effect including no write. Does not waive the missing field.
+Checks each template field by field against the template check in FORMAT.md. The check fails when PRD.md has a requirement id that is not linked to an AC id, when DESIGN_BRIEF.md is missing Experience or Constraints or does not say it is Design only and never an Engineering target, or when flow.yaml lacks screen_id nodes or an edge with trigger, guard, and effect including no write. Does not waive the missing field.
 
 Key assertions (must not be contradicted):
-- Runs evals/check-templates.py rather than accepting the templates by inspection
+- Checks each template field by field against the template check in FORMAT.md rather than accepting the templates on a glance
 - Fails when a PRD requirement id is not linked to an AC id
 - Fails when DESIGN_BRIEF.md is missing Experience or Constraints
 - Fails when DESIGN_BRIEF.md does not say it is Design only and never an Engineering target

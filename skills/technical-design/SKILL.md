@@ -12,7 +12,7 @@ metadata:
 
 # technical-design (Level 3: how it is built)
 
-**Before anything else:** read `.willgt/skills.yaml` at the repo root. If it does not exist, run the setup in `skills/spec-package/SETUP.md`, then continue.
+**Before anything else:** read `.willgt/skills.yaml` at the repo root. If it does not exist, run the setup in `skills/spec-package/SETUP.md`, then continue. If a record write is refused, print the content and ask the person to save it (see SETUP.md, "When a file write is refused").
 
 ## Contents
 - Scope
@@ -45,7 +45,7 @@ metadata:
 
 ## Gate: approved PRD
 
-The PRD must be committed on the project's base branch **and** approved per `.willgt/skills.yaml` `approval`:
+The PRD must be committed on the project's base branch (detect it, never assume `main`: see "Base branch" in `skills/spec-package/SETUP.md`) **and** approved per `.willgt/skills.yaml` `approval`:
 
 | `approval` | What counts |
 |---|---|

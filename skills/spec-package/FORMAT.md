@@ -142,7 +142,7 @@ Signed means a named person accepted it. Unsigned AC does not gate anything.
 
 ### `screens/<screen_id>/<ac runner file>` — executable AC
 
-Written **failing first**, by someone other than the implementer. The implementer makes that same
+Written **failing first**, by someone other than the implementer. When one AI does all the work, "someone other" means a separate helper session or subagent that did not write the code writes the tests; if that is not possible, the person reads and approves the tests **before** the build starts. Record which one was used in the PR text. The implementer makes that same
 file pass **without editing its assertions**. Changing a Then-clause to force a pass is the failure
 mode this exists to prevent.
 
@@ -162,8 +162,9 @@ this instead of `screen.yaml` is the wrong contract.
 
 Templates: `templates/PRD.md`, `templates/DESIGN_BRIEF.md`, `templates/flow.yaml`,
 `templates/TRD.md`, `templates/openapi.yaml`, `templates/event.schema.json`.
-`evals/check-templates.py` fails when a template is missing the fields below. Existing screens are
-not backfilled.
+A template is incomplete when it is missing the fields below (the template check): read each changed
+template against this table before you ship it. The template for `ac.feature` is `templates/ac.feature.md`
+(copy its block into `screens/<screen_id>/ac.feature`). Existing screens are not backfilled.
 
 | File | Relates to `PRODUCT.md` | Relates to the others |
 |------|-------------------------|------------------------|
@@ -194,9 +195,9 @@ Both are optional. A package without them stays valid; existing files are not ba
 | Field | Where | Meaning |
 |-------|-------|---------|
 | `touches` | `PRD.md` (`## Touches` section, one id per line) and `flow.yaml` (top-level list) | Ids of existing requirements, screens, flows, API paths, events or AC the feature changes. Written only after Product confirms each link. |
-| `protected_ac` | `PRD.md` (`## Protected AC` section) | Existing AC ids that must stay green. Copied onto every work item of the feature; the verifier reruns them with that item's own AC. |
+| `protected_ac` | `PRD.md` (`## Protected AC` section) | Existing AC ids, or plain test file paths (optionally with a test name, `path/to/test_file.py::test_name`), that must stay green. Copied onto every work item of the feature; the verifier reruns them with that item's own AC. |
 
-Values are ids that exist in the package, never prose. Names follow OSLC Change Management 3.0 (`touches` = affects, `protected_ac` = relatedTestCase). `depends_on` is not part of the format.
+Values are ids that exist in the package, or (for `protected_ac` only) paths of test files that exist in the repo; never prose. Names follow OSLC Change Management 3.0 (`touches` = affects, `protected_ac` = relatedTestCase). `depends_on` is not part of the format.
 
 ## Shared registry files (2026-10-04)
 
