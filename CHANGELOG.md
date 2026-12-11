@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [0.1.6] — 2026-12-10
+- Removed the packaged icon image: the Claude directory accepts images in a plugin only from verified organizations.
+
 ## [0.1.5] — 2026-12-08
 - Setup collects every answer it can find first (the repository, an earlier `.willgt/skills.yaml`, the conversation), shows them in one block, and asks only for the missing ones in one message.
 - If a file the skills write is refused by another tool, they print the exact content and ask the person to save it, so no work is lost.
